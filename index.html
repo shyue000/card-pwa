@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>結帳刷哪張？｜個人信用卡回饋速查</title>
+    <title>結帳刷哪張｜個人信用卡回饋速查</title>
     <!-- 引入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- 引入 Google Fonts Noto Sans TC & Inter -->
@@ -11,7 +11,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
     <script>
-        // 設定 Tailwind 深色模式與字體家族
         tailwind.config = {
             darkMode: 'class',
             theme: {
@@ -27,10 +26,10 @@
                     }
                 }
             }
-        };
+        }
     </script>
     <style>
-        /* 隱藏橫向捲軸但保留滑動操作 */
+        /* 隱藏橫向捲軸但保留滑動功能 */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -38,11 +37,11 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
-        /* 按鈕點擊微縮回饋感 */
+        /* 點擊微縮回饋感 */
         .tap-active:active {
             transform: scale(0.98);
         }
-        /* 等寬數字對齊，避免金額變動時排版抖動 */
+        /* 數字等寬對齊 */
         .tabular-nums {
             font-variant-numeric: tabular-nums;
         }
@@ -53,28 +52,34 @@
     <!-- 頂部固定操作區 -->
     <header class="sticky top-0 z-30 bg-darkbg/95 backdrop-blur-md border-b border-borderdark px-4 pt-3 pb-3 shadow-lg shadow-black/30">
         <div class="max-w-lg mx-auto">
-            <!-- 標題與 4卡+1帳戶規則展開按鈕 -->
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-                <div class="flex items-center gap-2">
-                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+            <!-- 標題、右上角更新時間與規則總覽按鈕 -->
+            <div class="flex items-start justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>
                         </svg>
                     </span>
-                    <div>
+                    <div class="min-w-0">
                         <h1 class="text-base font-bold tracking-tight text-white leading-tight">結帳刷哪張？</h1>
                         <p class="text-[11px] text-slate-400">個人專屬 4卡＋1帳戶即時試算（含2026/12月底登錄節點）</p>
                     </div>
                 </div>
-                <button id="toggleRulesBtn" type="button" class="tap-active inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 transition">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
-                    </svg>
-                    <span>4卡+1帳戶規則</span>
-                    <svg id="rulesChevron" xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="m6 9 6 6 6-6"/>
-                    </svg>
-                </button>
+
+                <div class="flex flex-col items-end gap-1.5 shrink-0">
+                    <span id="topRightUpdated" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 tabular-nums">
+                        更新：2026/12/17 12:44
+                    </span>
+                    <button id="toggleRulesBtn" type="button" class="tap-active inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>
+                        </svg>
+                        <span>4卡+1帳戶規則</span>
+                        <svg id="rulesChevron" xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m6 9 6 6 6-6"/>
+                        </svg>
+                    </button>
+                </div>
             </div>
 
             <!-- 使用者目前生效條件徽章列 -->
@@ -96,7 +101,7 @@
                 </span>
             </div>
 
-            <!-- 2026年12月底重點登錄節點與活動提醒可展開橫幅 -->
+            <!-- 2026年12月底重點登錄節點與活動提醒橫幅 -->
             <div class="mb-2.5 rounded-xl bg-amber-500/10 border border-amber-500/35 px-3 py-2 text-[11px]">
                 <div class="flex items-center justify-between gap-2">
                     <span class="font-bold text-amber-300">🔔 2026/12 月底重點登錄與收檔提醒（更新：2026/12/17）</span>
@@ -271,7 +276,7 @@
 
     <script>
         // ==========================================
-        // 1. 通路與個人信用卡規則資料庫
+        // 1. 通路與個人信用卡規則資料庫（已同步 2027 台新權益＋2026/12 底登錄提醒）
         // ==========================================
         const CATEGORIES = [
             { id: 'all', label: '全部' },
@@ -286,7 +291,6 @@
         // 台新點數採「逐筆計算、小數點後無條件捨去」
         const taishinFloor = (amount, rate) => Math.floor(amount * rate);
 
-        // 12 項常去通路與對應計算邏輯
         const MERCHANT_CARDS = [
             {
                 id: 'pxmart_taiwanpay',
@@ -471,7 +475,7 @@
                     { label: '12/23 限量登錄', text: '玉山 U Bear 中油直營站滿額登錄加碼 3%（12 月登錄 12/23 12:00～12/31 23:59，限20,000名、上限100點）' },
                     { label: '備選', text: '玉山 Unicard（若把家樂福/屈臣氏/康是美加入剩餘 2 個任意選名額，可享 2.8%）' }
                 ],
-                tip: '中油直營加油別忘了 12/23 12:00 搶玉山 U Bear 限量登錄加碼 3%（限 20,000 名）；其餘量販與藥妝切台新「天天刷」3.3%（逐筆無條件捨去）。'
+                tip: '中油直營加油別忘了 **12/23 12:00** 搶玉山 U Bear 限量登錄加碼 3%（限 20,000 名）；其餘量販與藥妝切台新「天天刷」3.3%（逐筆無條件捨去）。'
             },
             {
                 id: 'linepay',
@@ -691,7 +695,7 @@
                     { label: '12/23 & 12/30 限量登錄', text: '玉山 2026 秋冬旅遊滿額禮 12 月登錄於 12/23 17:00 開放（限1,600名）；滿 20 萬加碼禮於 12/30 15:00 開放（限660名，排除第三方/電支，玉山 Wallet 除外）；U Bear 冬日旅行季至 2027/2/28（需登錄）' },
                     { label: '備選保底', text: '永豐 DAWHO 大戶卡國外消費 2% 無上限（大額刷卡或忘記切換台新時的可靠備案）' }
                 ],
-                tip: '有玉山旅遊消費別忘記 12/23 17:00 搶 12 月滿額禮登錄（限 1,600 名）與 12/30 15:00 滿 20 萬加碼禮（限 660 名）；台新則於當日 23:59 前切好「玩旅刷」3.3%。'
+                tip: '有玉山旅遊消費別忘記 **12/23 17:00** 搶 12 月滿額禮登錄（限 1,600 名）與 **12/30 15:00** 滿 20 萬加碼禮（限 660 名）；台新則於當日 23:59 前切好「玩旅刷」3.3%。'
             }
         ];
 
@@ -731,27 +735,32 @@
                 rose: {
                     rateText: 'text-rose-400',
                     badgeBg: 'bg-rose-500/15 text-rose-300 border-rose-500/35',
-                    borderAccent: 'border-l-4 border-l-rose-500'
+                    borderAccent: 'border-l-4 border-l-rose-500',
+                    pillBg: 'bg-rose-500/10 text-rose-200'
                 },
                 teal: {
                     rateText: 'text-teal-400',
                     badgeBg: 'bg-teal-500/15 text-teal-300 border-teal-500/35',
-                    borderAccent: 'border-l-4 border-l-teal-500'
+                    borderAccent: 'border-l-4 border-l-teal-500',
+                    pillBg: 'bg-teal-500/10 text-teal-200'
                 },
                 emerald: {
                     rateText: 'text-emerald-400',
                     badgeBg: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35',
-                    borderAccent: 'border-l-4 border-l-emerald-500'
+                    borderAccent: 'border-l-4 border-l-emerald-500',
+                    pillBg: 'bg-emerald-500/10 text-emerald-200'
                 },
                 purple: {
                     rateText: 'text-purple-400',
                     badgeBg: 'bg-purple-500/15 text-purple-300 border-purple-500/35',
-                    borderAccent: 'border-l-4 border-l-purple-500'
+                    borderAccent: 'border-l-4 border-l-purple-500',
+                    pillBg: 'bg-purple-500/10 text-purple-200'
                 },
                 sky: {
                     rateText: 'text-sky-400',
                     badgeBg: 'bg-sky-500/15 text-sky-300 border-sky-500/35',
-                    borderAccent: 'border-l-4 border-l-sky-500'
+                    borderAccent: 'border-l-4 border-l-sky-500',
+                    pillBg: 'bg-sky-500/10 text-sky-200'
                 }
             };
             return themes[color] || themes.emerald;
@@ -901,90 +910,73 @@
         }
 
         // ==========================================
-        // 7. 事件監聽綁定與錯誤防護
+        // 7. 事件監聽綁定
         // ==========================================
-        function bindEvents() {
-            try {
-                // 金額輸入即時更新
-                els.amountInput.addEventListener('input', (e) => {
-                    state.amount = Number(e.target.value) || 0;
-                    updateQuickAmtHighlight();
-                    renderCards();
-                });
+        els.amountInput.addEventListener('input', (e) => {
+            state.amount = Number(e.target.value) || 0;
+            updateQuickAmtHighlight();
+            renderCards();
+        });
 
-                // 重設金額為 1000
-                els.clearAmountBtn.addEventListener('click', () => {
-                    state.amount = 1000;
-                    els.amountInput.value = '1000';
-                    updateQuickAmtHighlight();
-                    renderCards();
-                });
+        els.clearAmountBtn.addEventListener('click', () => {
+            state.amount = 1000;
+            els.amountInput.value = '1000';
+            updateQuickAmtHighlight();
+            renderCards();
+        });
 
-                // 快捷金額按鈕點擊
-                els.quickAmtBtns.forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const amt = Number(btn.dataset.amt);
-                        state.amount = amt;
-                        els.amountInput.value = amt;
-                        updateQuickAmtHighlight();
-                        renderCards();
-                    });
-                });
+        els.quickAmtBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const amt = Number(btn.dataset.amt);
+                state.amount = amt;
+                els.amountInput.value = amt;
+                updateQuickAmtHighlight();
+                renderCards();
+            });
+        });
 
-                // 關鍵字搜尋
-                els.searchInput.addEventListener('input', (e) => {
-                    state.search = e.target.value;
-                    els.clearSearchBtn.classList.toggle('hidden', state.search.length === 0);
-                    renderCards();
-                });
+        els.searchInput.addEventListener('input', (e) => {
+            state.search = e.target.value;
+            els.clearSearchBtn.classList.toggle('hidden', state.search.length === 0);
+            renderCards();
+        });
 
-                els.clearSearchBtn.addEventListener('click', () => {
-                    state.search = '';
-                    els.searchInput.value = '';
-                    els.clearSearchBtn.classList.add('hidden');
-                    renderCards();
-                });
+        els.clearSearchBtn.addEventListener('click', () => {
+            state.search = '';
+            els.searchInput.value = '';
+            els.clearSearchBtn.classList.add('hidden');
+            renderCards();
+        });
 
-                // 重設篩選
-                els.resetFilterBtn.addEventListener('click', () => {
-                    state.category = 'all';
-                    state.search = '';
-                    els.searchInput.value = '';
-                    els.clearSearchBtn.classList.add('hidden');
-                    renderCategories();
-                    renderCards();
-                });
+        els.resetFilterBtn.addEventListener('click', () => {
+            state.category = 'all';
+            state.search = '';
+            els.searchInput.value = '';
+            els.clearSearchBtn.classList.add('hidden');
+            renderCategories();
+            renderCards();
+        });
 
-                // 展開/收起 4 卡完整規則面板
-                const toggleRulesPanel = () => {
-                    const isHidden = els.rulesPanel.classList.toggle('hidden');
-                    els.rulesChevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
-                };
-                els.toggleRulesBtn.addEventListener('click', toggleRulesPanel);
-                els.closeRulesBtn.addEventListener('click', toggleRulesPanel);
-
-                // 展開/收起 2026/12 月底重點登錄提醒
-                els.togglePromoBtn.addEventListener('click', () => {
-                    const isHidden = els.promoDetailBox.classList.toggle('hidden');
-                    els.togglePromoBtn.textContent = isHidden ? '展開詳情' : '收起詳情';
-                });
-            } catch (err) {
-                console.error('事件綁定發生錯誤：', err);
-            }
+        function toggleRulesPanel() {
+            const isHidden = els.rulesPanel.classList.toggle('hidden');
+            els.rulesChevron.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
         }
+
+        els.toggleRulesBtn.addEventListener('click', toggleRulesPanel);
+        els.closeRulesBtn.addEventListener('click', toggleRulesPanel);
+
+        els.togglePromoBtn.addEventListener('click', () => {
+            const isHidden = els.promoDetailBox.classList.toggle('hidden');
+            els.togglePromoBtn.textContent = isHidden ? '展開詳情' : '收起詳情';
+        });
 
         // ==========================================
         // 8. 初始化畫面
         // ==========================================
         window.addEventListener('DOMContentLoaded', () => {
-            try {
-                renderCategories();
-                updateQuickAmtHighlight();
-                renderCards();
-                bindEvents();
-            } catch (err) {
-                console.error('初始化畫面發生錯誤：', err);
-            }
+            renderCategories();
+            updateQuickAmtHighlight();
+            renderCards();
         });
     </script>
 </body>
