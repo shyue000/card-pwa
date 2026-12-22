@@ -55,7 +55,7 @@
 
                 <div class="flex flex-col items-end gap-1.5 shrink-0">
                     <span id="topRightUpdated" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 tabular-nums">
-                        更新：2026/12/22 14:41
+                        更新：2026/12/22 15:20
                     </span>
                     <button id="toggleRulesBtn" type="button" class="tap-active inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 transition">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -81,7 +81,7 @@
                     <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>台灣Pay＋台銀（全聯）
                 </span>
                 <span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/30">
-                    <span class="w-1.5 h-1.5 rounded-full bg-fuchsia-400"></span>全盈+PAY（全家線上U Bear）
+                    <span class="w-1.5 h-1.5 rounded-full bg-fuchsia-400"></span>全盈+PAY（需登錄/限額）
                 </span>
                 <span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Unicard 任意選
@@ -150,7 +150,7 @@
                             <span class="px-1.5 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-300 text-[10px]">已修正規則</span>
                         </div>
                         <p class="text-slate-300 leading-relaxed">
-                            • <span class="text-white font-semibold">全家線上（隨買跨店取／行動購／全+1）：</span>無登錄加碼時，改用 <span class="text-purple-300 font-bold">玉山 U Bear 綁全盈+PAY 拿 2.5%</span>（認列網路消費，每期上限 $7,500）。<br>
+                            • <span class="text-white font-semibold">全家線上（隨買跨店取／行動購／全+1）：</span>若要吃全盈+PAY 專屬加碼（如 5%/6% 等檔期）通常<strong>需限量登錄</strong>；未登錄／額滿時改用 <span class="text-purple-300 font-bold">玉山 U Bear 綁全盈+PAY 拿 2.5%</span>（認列網路消費，每期上限 $7,500）。<br>
                             • <span class="text-white font-semibold">全家門市實體：</span>無登錄加碼時，全盈+PAY 綁信用卡皆為 <span class="text-rose-300 font-bold">0%</span>，建議改用 <span class="text-rose-300 font-bold">台新Pay 綁台新 Richart 卡</span>（3.3%～3.8%）。
                         </p>
                     </div>
@@ -274,7 +274,7 @@
 
     <footer class="max-w-lg mx-auto px-4 mt-8 text-center text-[11px] text-slate-500 space-y-1">
         <p>提示：瀏覽器選單點選「加入主畫面」，即可像 App 一樣在結帳前秒開查詢。</p>
-        <p>2026/12/22 更新重點：新增「中華電信電話費帳單（NT$799・禮拜一繳費）」卡片與「電信/繳費」分類，保留全盈+PAY、全聯修正與 4 卡＋1 帳戶完整規則。</p>
+        <p>2026/12/22 更新重點：修正全盈+PAY 卡片標示為「需確認登錄／額滿狀態」，避免誤以為完全免登錄。</p>
     </footer>
 
     <script>
@@ -357,21 +357,29 @@
                 keywords: ['全盈', '全盈+pay', 'pluspay', '全家', '隨買跨店取', '行動購', 'famimart', '全+1', '線上全家', 'familymart'],
                 primary: {
                     rateText: '2.5%',
-                    rateSub: '線上刷$7,500內（有登錄11%）',
+                    rateSub: '需視登錄／額滿（有登錄最高11%）',
                     cardName: '玉山 U Bear 卡（綁全盈+PAY）',
-                    actionBadge: '全家線上專用・無需登錄',
+                    actionBadge: '需確認登錄／額滿狀態',
                     badgeColor: 'fuchsia',
-                    payMethod: '全家 App／網頁線上結帳選全盈+PAY（扣 U Bear）',
+                    payMethod: '先查全盈+PAY 登錄狀態；未登錄或額滿再走 U Bear 線上扣款',
                     calcReward: (amount) => {
                         const capAmount = 7500;
                         const reward = Math.round(amount * 0.005 + Math.min(amount, capAmount) * 0.02);
-                        return { reward, unit: '元', note: `線上認列網路消費 2.5% 預估 ${reward} 元`, warning: amount > capAmount ? '⚠️ 超過 U Bear 每期網購加碼上限 $7,500。' : null };
+                        return {
+                            reward,
+                            unit: '元',
+                            note: `未登錄／額滿時以 U Bear 網路消費 2.5% 估算約 ${reward} 元（實際需以全盈+PAY 當期登錄與額滿公告為準）`,
+                            warning: amount > capAmount
+                                ? '⚠️ 超過 U Bear 每期網購加碼上限 $7,500；且全盈+PAY 加碼多數需限量登錄。'
+                                : '⚠️ 提醒：全盈+PAY 活動多數需限量登錄，付款前請先確認登錄／額滿狀態。'
+                        };
                     }
                 },
                 secondary: [
+                    { label: '登錄提醒', text: '玉山 Unicard 全盈+PAY 全家 5%／全場域 6% 等檔期需限量登錄（每月 1 日 10:00 開放，12 月高機率已額滿；2027/1 待公告）。' },
                     { label: '門市改刷這張', text: '全家門市實體改用【台新Pay】綁台新 Richart 卡（3.3%～3.8%）。' }
                 ],
-                tip: '全家線上用全盈+PAY 綁 U Bear；全家門市改用台新Pay。'
+                tip: '你問得對：全盈+PAY 加碼多數要登錄；若沒登錄或額滿，再改看 U Bear 2.5% 或門市台新Pay。'
             },
             {
                 id: 'cvs',
