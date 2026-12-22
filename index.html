@@ -49,13 +49,13 @@
                     </span>
                     <div class="min-w-0">
                         <h1 class="text-base font-bold tracking-tight text-white leading-tight">結帳刷哪張？</h1>
-                        <p class="text-[11px] text-slate-400">個人專屬 4卡＋1帳戶即時試算（含全盈+PAY、全聯修正與中華電信週一繳費）</p>
+                        <p class="text-[11px] text-slate-400">個人專屬 4卡＋1帳戶即時試算（含台新Level 2、全支付週一活動）</p>
                     </div>
                 </div>
 
                 <div class="flex flex-col items-end gap-1.5 shrink-0">
                     <span id="topRightUpdated" class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/35 tabular-nums">
-                        更新：2026/12/22 15:20
+                        更新：2026/12/22 20:24
                     </span>
                     <button id="toggleRulesBtn" type="button" class="tap-active inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 transition">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -72,10 +72,10 @@
             <!-- 使用者目前生效條件徽章列 -->
             <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-2">
                 <span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>中華電信：禮拜一繳費
+                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>中華電信：禮拜一繳費（吃全支付活動）
                 </span>
                 <span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-rose-500/15 text-rose-300 border border-rose-500/30">
-                    <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>台新 Level 2（至2027/12/31）
+                    <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>台新自扣 Level 2（已確認）
                 </span>
                 <span class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-teal-500/15 text-teal-300 border border-teal-500/30">
                     <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>台灣Pay＋台銀（全聯）
@@ -101,19 +101,20 @@
                     <button id="togglePromoBtn" type="button" class="text-amber-200 underline underline-offset-2 shrink-0 font-medium">展開詳情</button>
                 </div>
                 <div id="promoDetailBox" class="hidden mt-2 pt-2 border-t border-amber-500/25 text-slate-200 space-y-1.5 leading-relaxed">
-                    <p><span class="text-cyan-300 font-semibold">• 中華電信（NT$799・禮拜一繳費）：</span>全支付 EventId=99（至 2027/01/03）綁玉山卡單筆滿 $500 享 3% 全點（限量、勿解綁）；EventId=91（至 2026/12/31）週一連結帳戶需事先登錄（1% 全點＋5% 樂購券）。</p>
+                    <p><span class="text-cyan-300 font-semibold">• 中華電信（NT$799・禮拜一繳費）：</span>玉山卡端無回饋（0%），但搭配全支付本身週一／EventId=99 活動（至 2027/01/03），綁玉山卡單筆滿 $500 享 3% 全點（限量、勿解綁）；EventId=91（至 2026/12/31）週一連結帳戶需事先登錄（1% 全點＋5% 樂購券）。</p>
+                    <p><span class="text-rose-300 font-semibold">• 台新 Richart 卡 LINE Pay 領券 3.8%：</span>活動至 2026/12/31，綁定台新官方 LINE 個人化服務領券後，LINE Pay 可從 Level 2 原本的 2.3% 拉高至最高 3.8%（反超玉山 Unicard 2.8%）。</p>
                     <p><span class="text-amber-300 font-semibold">• 12/23 12:00 開放（限量登錄）：</span>玉山 U Bear 中油直營站滿額登錄加碼 3%（12/23 12:00～12/31 23:59，每月限量 20,000 名、上限 100 點/月）。</p>
-                    <p><span class="text-amber-300 font-semibold">• 12/23 17:00 開放（限量登錄）：</span>玉山 2026 秋冬旅遊滿額禮（12 月份登錄 12/23 17:00 起，每月限量 1,600 名；滿 20 萬加碼禮於 12/30 15:00 起限量 660 名，排除第三方/電支，玉山 Wallet 除外）。</p>
-                    <p><span class="text-amber-300 font-semibold">• 12/25 23:59 截止（限量登記）：</span>全聯全電商指定分類滿 $2,000 登記送 100 全點（限量 1,500 名，全聯 App「我的→活動登記」）。</p>
-                    <p><span class="text-fuchsia-300 font-semibold">• 全盈+PAY 11%（需限量登錄）：</span>玉山 Unicard 全家 5%（限 15,000 名）＋全場域 6%（限 20,000 名）12 月檔期至 2026/12/31 止（每月 1 日 10:00 開放，12 月高機率已額滿；2027/1 是否續辦待公告）。</p>
-                    <p><span class="text-rose-300 font-semibold">• 12/31 截止／收檔：</span>玉山 Unicard 週三全聯日（需至玉山 Wallet 領券）、台新「Chill 刷」、永豐刷 8 千抽大戶屋餐券（需登錄）、永豐 DAWHO 新戶首登禮（限 2,500 名）、臺銀支付感謝祭皆至 2026/12/31 止。</p>
+                    <p><span class="text-amber-300 font-semibold">• 12/23 17:00 開放（限量登錄）：</span>玉山 2026 秋冬旅遊滿額禮（12 月份登錄 12/23 17:00 起，每月限量 1,600 名）。</p>
+                    <p><span class="text-amber-300 font-semibold">• 12/25 23:59 截止（限量登記）：</span>全聯全電商指定分類滿 $2,000 登記送 100 全點（限量 1,500 名）。</p>
+                    <p><span class="text-fuchsia-300 font-semibold">• 全盈+PAY 11%（需限量登錄）：</span>玉山 Unicard 全家 5%＋全場域 6% 12 月檔期至 2026/12/31 止。</p>
+                    <p><span class="text-rose-300 font-semibold">• 12/31 截止／收檔：</span>玉山 Unicard 週三全聯日（需至玉山 Wallet 領券滿 $1,000 送 100 點 e point）、台新「Chill 刷」、臺銀支付感謝祭皆至 2026/12/31 止。</p>
                 </div>
             </div>
 
             <!-- 展開面板：4張卡+1帳戶完整規則 -->
             <div id="rulesPanel" class="hidden mb-3 rounded-2xl bg-cardbg border border-borderdark p-3.5 text-xs space-y-3 shadow-xl max-h-[68vh] overflow-y-auto">
                 <div class="flex items-center justify-between border-b border-borderdark pb-2">
-                    <span class="font-bold text-slate-100 text-sm">你的 4 張卡＋1 帳戶完整參數</span>
+                    <span class="font-bold text-slate-100 text-sm">你的 4 張卡＋1 帳戶完整參數（已確認更新）</span>
                     <button id="closeRulesBtn" type="button" class="text-slate-400 hover:text-white px-2 py-0.5 rounded-lg bg-slate-800">收起</button>
                 </div>
 
@@ -122,47 +123,27 @@
                     <div class="p-2.5 rounded-xl bg-slate-900/80 border border-cyan-500/30">
                         <div class="flex justify-between items-center mb-1">
                             <span class="font-bold text-cyan-400">★ 中華電信帳單（禮拜一繳費・預設 $799）</span>
-                            <span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px]">全支付繳費入口</span>
+                            <span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px]">吃全支付本身活動</span>
                         </div>
                         <p class="text-slate-300 leading-relaxed">
-                            務必於 <span class="text-white font-semibold">禮拜一</span> 至全支付 APP「繳費」入口處理：<br>
-                            • <span class="text-cyan-300 font-semibold">EventId=99（至 2027/01/03）：</span>綁玉山信用卡單筆滿 $500 享 3% 全點（限量、綁定消費後勿解綁）。<br>
+                            務必於 <span class="text-white font-semibold">禮拜一</span> 至全支付 APP「繳費」入口處理（玉山 Unicard 卡端回饋為 0%，但可吃全支付平台活動）：<br>
+                            • <span class="text-cyan-300 font-semibold">EventId=99（至 2027/01/03）：</span>綁玉山信用卡單筆滿 $500 享 <span class="text-white font-bold">3% 全點</span>（限量、綁定消費後勿解綁）。<br>
                             • <span class="text-teal-300 font-semibold">EventId=91（至 2026/12/31）：</span>週一連結帳戶繳費需事先登錄（1% 全點、最高 50 點＋5% 生活樂購券）。<br>
-                            <span class="text-amber-300 block mt-0.5">⚠️ 繳費不計入玉山一般消費／自扣 5%／UP 選 3 萬門檻，亦不計入台新 Richart 一般加碼。</span>
-                        </p>
-                    </div>
-
-                    <!-- 台灣Pay 綁台銀帳戶 -->
-                    <div class="p-2.5 rounded-xl bg-slate-900/80 border border-teal-500/30">
-                        <div class="flex justify-between items-center mb-1">
-                            <span class="font-bold text-teal-400">★ 台灣Pay（綁定臺灣銀行帳戶扣款）</span>
-                            <span class="px-1.5 py-0.5 rounded bg-teal-500/20 text-teal-300 text-[10px]">全聯專用帳戶直扣</span>
-                        </div>
-                        <p class="text-slate-300 leading-relaxed">
-                            專攻 <span class="text-white font-semibold">全聯福利中心（PX Mart）</span> 付款！享台灣Pay 紅利／活動約 <span class="text-teal-300 font-bold">2%</span> 回饋，直扣台銀活存帳戶，完全避開信用卡「排除全聯／大全聯一般消費」的限制，不限日期、無低消。
-                        </p>
-                    </div>
-
-                    <!-- 全盈+PAY 重點規則 -->
-                    <div class="p-2.5 rounded-xl bg-slate-900/80 border border-fuchsia-500/30">
-                        <div class="flex justify-between items-center mb-1">
-                            <span class="font-bold text-fuchsia-400">★ 全盈+PAY（全家門市 vs 線上雙軌設定）</span>
-                            <span class="px-1.5 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-300 text-[10px]">已修正規則</span>
-                        </div>
-                        <p class="text-slate-300 leading-relaxed">
-                            • <span class="text-white font-semibold">全家線上（隨買跨店取／行動購／全+1）：</span>若要吃全盈+PAY 專屬加碼（如 5%/6% 等檔期）通常<strong>需限量登錄</strong>；未登錄／額滿時改用 <span class="text-purple-300 font-bold">玉山 U Bear 綁全盈+PAY 拿 2.5%</span>（認列網路消費，每期上限 $7,500）。<br>
-                            • <span class="text-white font-semibold">全家門市實體：</span>無登錄加碼時，全盈+PAY 綁信用卡皆為 <span class="text-rose-300 font-bold">0%</span>，建議改用 <span class="text-rose-300 font-bold">台新Pay 綁台新 Richart 卡</span>（3.3%～3.8%）。
+                            <span class="text-amber-300 block mt-0.5">⚠️ 提醒：繳費屬非一般消費，不計入玉山卡端 0.3% / 2.5% 回饋，但透過全支付週一活動仍可實拿 3% 全點。</span>
                         </p>
                     </div>
 
                     <!-- 台新 -->
                     <div class="p-2.5 rounded-xl bg-slate-900/80 border border-rose-500/25">
                         <div class="flex justify-between items-center mb-1">
-                            <span class="font-bold text-rose-400">1. 台新 Richart 卡（原@GoGo）</span>
+                            <span class="font-bold text-rose-400">1. 台新 Richart 卡（已確認帳戶自扣 Level 2）</span>
                             <span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px]">Level 2｜至2027/12/31</span>
                         </div>
                         <p class="text-slate-300 leading-relaxed">
-                            7大方案延長至 <span class="text-white font-semibold">2027/12/31</span>，最高 <span class="text-white font-semibold">3.3%～3.8%</span>；全聯與大全聯平時皆為 0% 不回饋。
+                            已設定台新帳戶自動扣繳，享完整 Level 2 權益：<br>
+                            • <span class="text-white font-semibold">Pay著刷：</span>台新Pay 最高 <span class="text-rose-300 font-bold">3.8%</span>（超商單筆限 $3,000）；LINE Pay 基礎 2.3%（領券最高 3.8%）。<br>
+                            • <span class="text-white font-semibold">數趣刷 / 天天刷：</span>網購（momo/蝦皮/PChome/酷澎等）與萬家福/超商享 <span class="text-rose-300 font-bold">3.3%</span>。<br>
+                            • 全聯與大全聯平時皆為 0% 不回饋。
                         </p>
                     </div>
 
@@ -170,10 +151,10 @@
                     <div class="p-2.5 rounded-xl bg-slate-900/80 border border-emerald-500/25">
                         <div class="flex justify-between items-center mb-1">
                             <span class="font-bold text-emerald-400">2. 玉山 Unicard（任意選）</span>
-                            <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px]">封頂 $40,000/月</span>
+                            <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px]">無玉山自扣｜封頂 $40,000/月</span>
                         </div>
                         <p class="text-slate-300 leading-relaxed">
-                            無玉山自扣：基底 <span class="text-white">0.3%</span> + 自選8家加碼 <span class="text-white">2.5%</span> = <span class="text-emerald-300 font-bold">2.8%</span>。已選 6 家：LINE Pay、全盈+PAY、momo、蝦皮、全支付、悠遊付。
+                            未設定玉山帳戶自扣：基底 <span class="text-white">0.3%</span> + 自選8家加碼 <span class="text-white">2.5%</span> = <span class="text-emerald-300 font-bold">2.8% e point</span>（未自扣較最高 3.5% 少 0.7%）。已選 6 家：LINE Pay、全盈+PAY、momo、蝦皮、全支付、悠遊付。
                         </p>
                     </div>
 
@@ -181,17 +162,28 @@
                     <div class="p-2.5 rounded-xl bg-slate-900/80 border border-purple-500/25">
                         <div class="flex justify-between items-center mb-1">
                             <span class="font-bold text-purple-400">3. 玉山 U Bear 卡</span>
-                            <span class="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px]">網購封頂 $7,500/期</span>
+                            <span class="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px]">無玉山自扣｜網購封頂 $7,500/期</span>
                         </div>
                         <p class="text-slate-300 leading-relaxed">
-                            無玉山自扣：基底 <span class="text-white">0.5%</span> + 網購/指定行動支付 <span class="text-white">2%</span> = <span class="text-purple-300 font-bold">2.5%</span>；指定數位訂閱 <span class="text-purple-300 font-bold">10%</span>（上限 100 元/期）。
+                            未設定玉山帳戶自扣（僅綁帳單 e 化）：基底 <span class="text-white">0.5%</span> + 網購/指定行動支付 <span class="text-white">2%</span> = <span class="text-purple-300 font-bold">2.5% 現金回饋</span>；指定數位訂閱 <span class="text-purple-300 font-bold">10%</span>（上限 100 元/期）。
+                        </p>
+                    </div>
+
+                    <!-- 台灣Pay 綁台銀帳戶 -->
+                    <div class="p-2.5 rounded-xl bg-slate-900/80 border border-teal-500/30">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-bold text-teal-400">4. 台灣Pay（綁定臺灣銀行帳戶扣款）</span>
+                            <span class="px-1.5 py-0.5 rounded bg-teal-500/20 text-teal-300 text-[10px]">全聯專用帳戶直扣</span>
+                        </div>
+                        <p class="text-slate-300 leading-relaxed">
+                            專攻 <span class="text-white font-semibold">全聯福利中心（PX Mart）</span> 付款！享台灣Pay 紅利／活動約 <span class="text-teal-300 font-bold">2%</span> 回饋，直扣台銀活存帳戶，避開信用卡排除全聯一般消費的限制。
                         </p>
                     </div>
 
                     <!-- 永豐大戶 -->
                     <div class="p-2.5 rounded-xl bg-slate-900/80 border border-sky-500/25">
                         <div class="flex justify-between items-center mb-1">
-                            <span class="font-bold text-sky-400">4. 永豐 DAWHO 大戶卡</span>
+                            <span class="font-bold text-sky-400">5. 永豐 DAWHO 大戶卡</span>
                             <span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[10px]">大大等級無上限</span>
                         </div>
                         <p class="text-slate-300 leading-relaxed">
@@ -260,21 +252,21 @@
             <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">
                 常去通路最佳刷法（依你設定自動排序）
             </h2>
-            <span id="resultCount" class="text-xs text-slate-400 tabular-nums">共 14 項</span>
+            <span id="resultCount" class="text-xs text-slate-400 tabular-nums">共 8 項</span>
         </div>
 
         <div id="cardsContainer" class="grid grid-cols-1 gap-3.5"></div>
 
         <div id="emptyState" class="hidden text-center py-12 px-4 rounded-2xl bg-cardbg border border-borderdark">
             <p class="text-slate-300 font-medium mb-1">找不到符合的通路關鍵字</p>
-            <p class="text-xs text-slate-400 mb-4">試試搜尋「中華電信、全聯、全盈、超商、LINE Pay、網購」。</p>
+            <p class="text-xs text-slate-400 mb-4">試試搜尋「中華電信、全聯、全盈、超商、家樂福、LINE Pay、網購」。</p>
             <button id="resetFilterBtn" type="button" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">顯示全部通路</button>
         </div>
     </main>
 
     <footer class="max-w-lg mx-auto px-4 mt-8 text-center text-[11px] text-slate-500 space-y-1">
         <p>提示：瀏覽器選單點選「加入主畫面」，即可像 App 一樣在結帳前秒開查詢。</p>
-        <p>2026/12/22 更新重點：修正全盈+PAY 卡片標示為「需確認登錄／額滿狀態」，避免誤以為完全免登錄。</p>
+        <p>2026/12/22 20:24 更新：已確認台新自扣 Level 2 生效、中華電信週一繳費吃全支付平台本身活動（卡端 0%）。</p>
     </footer>
 
     <script>
@@ -284,8 +276,6 @@
             { id: 'online', label: '網購/服飾' },
             { id: 'cvs', label: '超商/量販' },
             { id: 'pay', label: '行動支付' },
-            { id: 'food', label: '餐飲/外送' },
-            { id: 'dept', label: '百貨/實體' },
             { id: 'travel', label: '旅遊/海外' },
         ];
 
@@ -296,12 +286,12 @@
                 id: 'cht_bill_monday',
                 category: 'bill',
                 title: '中華電信電話費帳單（NT$799）',
-                subtitle: '特別註明：禮拜一繳費・全支付 APP 繳費入口',
+                subtitle: '禮拜一繳費・玉山卡端 0%，吃全支付平台週一活動 3%',
                 keywords: ['中華電信', '電信', '電話費', '帳單', '799', '繳費', '禮拜一', '週一', '全支付', 'eventid=99', 'eventid=91'],
                 primary: {
                     rateText: '3%',
-                    rateSub: '週一繳費・滿$500限量',
-                    cardName: '全支付（綁玉山卡）',
+                    rateSub: '全支付週一活動（卡端 0%）',
+                    cardName: '全支付（綁玉山 Unicard）',
                     actionBadge: '禮拜一繳費・勿解綁卡片',
                     badgeColor: 'cyan',
                     payMethod: '每週一開啟全支付 APP →「繳費」入口繳納中華電信帳單',
@@ -313,17 +303,17 @@
                             reward,
                             unit: '全點',
                             note: qualified
-                                ? `EventId=99（至 2027/01/03）滿 $500 享 3% 全點約 ${reward} 點（限量；若改週一連結帳戶 EventId=91 至 2026/12/31 約 ${acctReward} 點＋5% 樂購券）`
+                                ? `玉山卡端 0%，但全支付 EventId=99（至 2027/01/03）滿 $500 享 3% 全點約 ${reward} 點（限量；週一帳戶 EventId=91 至 2026/12/31 約 ${acctReward} 點＋5% 樂購券）`
                                 : `未達 EventId=99 單筆滿 $500 門檻；若走週一連結帳戶（EventId=91，需事先登錄）約 ${acctReward} 全點`,
-                            warning: '⚠️ 提醒：此筆屬繳費通路，不計入玉山一般消費／自扣 5%／UP 選 3 萬門檻；全支付綁定玉山卡消費後請勿解綁。'
+                            warning: '⚠️ 提醒：此筆屬繳費通路，玉山 Unicard 卡端無回饋（0%），回饋完全來自全支付平台本身週一活動；綁定消費後請勿解綁。'
                         };
                     }
                 },
                 secondary: [
-                    { label: '週一帳戶備案', text: 'EventId=91（2026/07/01～2026/12/31）：每週一連結任一帳戶繳費，需事先登錄（1% 全點、最高 50 點＋5% 生活樂購券）。' },
+                    { label: '週一帳戶備案', text: 'EventId=91（至 2026/12/31）：每週一連結任一帳戶繳費，需事先登錄（1% 全點、最高 50 點＋5% 生活樂購券）。' },
                     { label: '額滿與續檔', text: '額滿請查全支付「小鈴鐺」通知；2027/01/03 後若無續檔，改以「不漏繳優先」或當期帳戶優惠為準。' }
                 ],
-                tip: '已特別註明「禮拜一繳費」：固定安排每週一於全支付「繳費」入口處理，並與 Uber（玉山信用卡）分開記帳。'
+                tip: '固定安排每週一於全支付「繳費」入口處理，吃滿平台活動回饋，並與 Uber（玉山信用卡）分開記帳。'
             },
             {
                 id: 'pxmart_taiwanpay',
@@ -344,10 +334,10 @@
                     }
                 },
                 secondary: [
-                    { label: '🔔 週三領券', text: '玉山 Unicard 每週三綁 PX Pay/全支付單筆滿 $1,000 送 100 點 e point（至 2026/12/31 止）' },
+                    { label: '🔔 週三領券', text: '玉山 Unicard 每週三綁 PX Pay/全支付單筆滿 $1,000 送 100 點 e point（需至玉山 Wallet 領券，至 2026/12/31 止）' },
                     { label: '重要避雷', text: '平時全聯與大全聯刷台新 Richart、玉山 Unicard、永豐大戶皆為 0% 不回饋。' }
                 ],
-                tip: '全聯全電商 12/25 23:59 前單筆滿 $2,000 登記送 100 全點（限量 1,500 名）。'
+                tip: '週三單筆滿 $1,000 若有領券改刷玉山 Unicard 更划算（享 10%）；平時則維持台灣Pay 綁台銀帳戶。'
             },
             {
                 id: 'pluspay_familymart',
@@ -356,48 +346,64 @@
                 subtitle: '區分「線上網購」與「門市實體」，避免刷錯變 0%',
                 keywords: ['全盈', '全盈+pay', 'pluspay', '全家', '隨買跨店取', '行動購', 'famimart', '全+1', '線上全家', 'familymart'],
                 primary: {
-                    rateText: '2.5%',
-                    rateSub: '需視登錄／額滿（有登錄最高11%）',
-                    cardName: '玉山 U Bear 卡（綁全盈+PAY）',
-                    actionBadge: '需確認登錄／額滿狀態',
+                    rateText: '2.8%',
+                    rateSub: '玉山 Unicard 任意選（無自扣）',
+                    cardName: '玉山 Unicard（綁全盈+PAY）',
+                    actionBadge: '已自選全盈+PAY・超商/全聯排除',
                     badgeColor: 'fuchsia',
-                    payMethod: '先查全盈+PAY 登錄狀態；未登錄或額滿再走 U Bear 線上扣款',
+                    payMethod: '一般非排除通路直接扣款；超商門市請改刷台新Pay',
                     calcReward: (amount) => {
-                        const capAmount = 7500;
-                        const reward = Math.round(amount * 0.005 + Math.min(amount, capAmount) * 0.02);
+                        const capAmount = 40000;
+                        const reward = Math.round(amount * 0.003 + Math.min(amount, capAmount) * 0.025);
                         return {
                             reward,
-                            unit: '元',
-                            note: `未登錄／額滿時以 U Bear 網路消費 2.5% 估算約 ${reward} 元（實際需以全盈+PAY 當期登錄與額滿公告為準）`,
-                            warning: amount > capAmount
-                                ? '⚠️ 超過 U Bear 每期網購加碼上限 $7,500；且全盈+PAY 加碼多數需限量登錄。'
-                                : '⚠️ 提醒：全盈+PAY 活動多數需限量登錄，付款前請先確認登錄／額滿狀態。'
+                            unit: '點',
+                            note: `Unicard 任意選（無玉山自扣）0.3% + 2.5% = 2.8% 約 ${reward} 點 e point（上限 1,000 點/月）`,
+                            warning: '⚠️ 提醒：玉山 Unicard 排除超商、全聯；全家門市實體請改用台新Pay 綁台新 Richart 卡（Level 2 最高 3.8%）。'
                         };
                     }
                 },
                 secondary: [
-                    { label: '登錄提醒', text: '玉山 Unicard 全盈+PAY 全家 5%／全場域 6% 等檔期需限量登錄（每月 1 日 10:00 開放，12 月高機率已額滿；2027/1 待公告）。' },
-                    { label: '門市改刷這張', text: '全家門市實體改用【台新Pay】綁台新 Richart 卡（3.3%～3.8%）。' }
+                    { label: '線上全家備案', text: '全家隨買跨店取／行動購若需現金回饋，可改用玉山 U Bear 綁全盈+PAY 享 2.5%（每期網購上限 $7,500）。' },
+                    { label: '門市改刷這張', text: '全家門市實體改用【台新Pay】綁台新 Richart 卡（Level 2 最高 3.8%）。' }
                 ],
-                tip: '你問得對：全盈+PAY 加碼多數要登錄；若沒登錄或額滿，再改看 U Bear 2.5% 或門市台新Pay。'
+                tip: '全盈+PAY 若有當月登錄加碼活動（如 5%/6%）請先確認名額；未登錄時依通路選擇 Unicard 或台新Pay。'
             },
             {
                 id: 'cvs',
                 category: 'cvs',
                 title: '便利商店門市（7-11 / 全家）',
-                subtitle: '門市實體採買・天天刷3.3%限台新Pay且單筆上限$3,000',
+                subtitle: '門市實體採買・台新 Level 2 享 3.8% / 3.3%',
                 keywords: ['超商', '7-11', '711', '全家', '萊爾富', 'ok', '便利商店', '台新pay'],
                 primary: {
                     rateText: '3.8%',
-                    rateSub: '或 3.3%・逐筆無條件捨去',
+                    rateSub: 'Level 2・單筆限額 $3,000',
                     cardName: '台新 Richart 卡',
                     actionBadge: '切 Pay著刷 (3.8%) 或 天天刷 (3.3%)',
                     badgeColor: 'rose',
-                    payMethod: '7-11/全家門市使用【台新Pay】（單筆最高 $3,000）',
-                    calcReward: (amount) => ({ reward: taishinFloor(amount, 0.038), unit: '點', note: `Pay著刷 3.8% 約 ${taishinFloor(amount, 0.038)} 點`, warning: amount > 3000 ? '⚠️ 單筆超過 $3,000 請留意認列規範。' : null })
+                    payMethod: '7-11/全家門市使用【台新Pay】（單筆最高 $3,000，不含代收/菸品）',
+                    calcReward: (amount) => ({ reward: taishinFloor(amount, 0.038), unit: '點', note: `Level 2 Pay著刷 3.8% 約 ${taishinFloor(amount, 0.038)} 點台新 Point（逐筆無條件捨去）`, warning: amount > 3000 ? '⚠️ 單筆超過 $3,000 請留意認列規範。' : null })
                 },
-                secondary: [{ label: '線上全家', text: '隨買跨店取／行動購請改用【全盈+PAY】卡片。' }],
-                tip: '7-11 與全家門市無登錄加碼時，用台新Pay 綁台新 Richart 卡最穩。'
+                secondary: [{ label: '登錄備案', text: '7-ELEVEN 綁 icash Pay 刷玉山 U Bear 每月 15 日 10:00 搶登錄享 6% OPENPOINT（上限 200 點/月）。' }],
+                tip: '已確認台新帳戶自扣 Level 2，7-11 與全家門市無腦用台新Pay 綁台新 Richart 卡最穩。'
+            },
+            {
+                id: 'carrefour',
+                category: 'cvs',
+                title: '家樂福（萬家福 / 樂家康）',
+                subtitle: '量販超市實體與線上皆適用',
+                keywords: ['家樂福', '萬家福', '樂家康', '家速配', '量販'],
+                primary: {
+                    rateText: '3.3%',
+                    rateSub: 'Level 2・逐筆無條件捨去',
+                    cardName: '台新 Richart 卡',
+                    actionBadge: '切【天天刷】3.3%',
+                    badgeColor: 'rose',
+                    payMethod: '萬家福 / 樂家康實體刷卡或線上結帳',
+                    calcReward: (amount) => ({ reward: taishinFloor(amount, 0.033), unit: '點', note: `Level 2 天天刷 3.3% 約 ${taishinFloor(amount, 0.033)} 點台新 Point`, warning: null })
+                },
+                secondary: [{ label: '🔔 登錄加碼', text: '每月 10 日後週五～週日用玉山卡綁 icash Pay 消費不限金額享 5% OPENPOINT（上限 150 點/月，當月 15 日 10:00 限量登錄）。' }],
+                tip: '平時直接刷台新 Richart 卡切「天天刷」拿 3.3%，遇 10 日後週末有搶到玉山 icash Pay 登錄再改刷玉山。'
             },
             {
                 id: 'linepay',
@@ -407,33 +413,36 @@
                 keywords: ['line pay', 'linepay', '行動支付', '掃碼'],
                 primary: {
                     rateText: '2.8%',
-                    rateSub: '刷4萬內',
+                    rateSub: '刷4萬內・免切方案',
                     cardName: '玉山 Unicard（任意選）',
-                    actionBadge: '已自選 LINE Pay・免切換',
+                    actionBadge: '已自選 LINE Pay・優於台新基礎 2.3%',
                     badgeColor: 'emerald',
                     payMethod: 'LINE Pay 選擇玉山 Unicard 付款',
-                    calcReward: (amount) => ({ reward: Math.round(amount * 0.003 + Math.min(amount, 40000) * 0.025), unit: '點', note: '基底 0.3% + 加碼 2.5% = 2.8%', warning: null })
+                    calcReward: (amount) => ({ reward: Math.round(amount * 0.003 + Math.min(amount, 40000) * 0.025), unit: '點', note: '無玉山自扣：基底 0.3% + 加碼 2.5% = 2.8% e point', warning: null })
                 },
-                secondary: [{ label: '次選', text: '玉山 U Bear 綁 LINE Pay 享 2.5%（每期 $7,500 內）。' }],
-                tip: '日常掃碼直接用 Unicard 拿 2.8%。'
+                secondary: [
+                    { label: '🔔 領券反超', text: '台新官方 LINE 個人化服務領券（至 2026/12/31），可讓台新 Richart 卡 LINE Pay 從 2.3% 拉高至 3.8%（反超玉山 2.8%）。' },
+                    { label: '次選', text: '玉山 U Bear 綁 LINE Pay 享 2.5% 現金回饋（每期 $7,500 內）。' }
+                ],
+                tip: '沒領台新券時直接刷玉山 Unicard 拿 2.8%；若有領券成功，12/31 前優先刷台新 Richart 卡拿 3.8%！'
             },
             {
                 id: 'ecommerce',
                 category: 'online',
-                title: '蝦皮 / momo / 酷澎網購',
-                subtitle: 'PChome・Yahoo・線上購物平台',
-                keywords: ['蝦皮', 'momo', '酷澎', '網購'],
+                title: '蝦皮 / momo / PChome / 酷澎網購',
+                subtitle: '線上購物平台直接刷卡結帳',
+                keywords: ['蝦皮', 'momo', '酷澎', 'pchome', '網購', '淘寶'],
                 primary: {
                     rateText: '3.3%',
-                    rateSub: '高回饋首選・逐筆無條件捨去',
+                    rateSub: 'Level 2・逐筆無條件捨去',
                     cardName: '台新 Richart 卡',
                     actionBadge: '切【數趣刷】3.3%（至2027/12/31）',
                     badgeColor: 'rose',
-                    payMethod: '直接輸入卡號結帳',
-                    calcReward: (amount) => ({ reward: taishinFloor(amount, 0.033), unit: '點', note: `台新數趣刷 3.3% 約 ${taishinFloor(amount, 0.033)} 點`, warning: null })
+                    payMethod: '直接輸入台新卡號結帳（若改用 LINE Pay 則算行動支付）',
+                    calcReward: (amount) => ({ reward: taishinFloor(amount, 0.033), unit: '點', note: `Level 2 數趣刷 3.3% 約 ${taishinFloor(amount, 0.033)} 點台新 Point`, warning: null })
                 },
-                secondary: [{ label: '免切備選', text: '玉山 Unicard 任意選（蝦皮 & momo）享 2.8%。' }],
-                tip: '若當天已切其他方案，蝦皮與 momo 改刷 Unicard 也有 2.8%。'
+                secondary: [{ label: '免切備選', text: '玉山 Unicard 任意選（蝦皮 & momo）享 2.8% e point；非台新名單平台改刷玉山 U Bear 享 2.5% 現金。' }],
+                tip: '台新已確認 Level 2，網購直接切「數趣刷」拿 3.3% 最划算！'
             },
             {
                 id: 'uber_ride',
@@ -448,7 +457,7 @@
                     actionBadge: '國內新臺幣交易',
                     badgeColor: 'emerald',
                     payMethod: 'Uber App 綁定玉山信用卡扣款',
-                    calcReward: (amount) => ({ reward: Math.round(amount * 0.028), unit: '點', note: '需留意月底最終方案與認列規則', warning: null })
+                    calcReward: (amount) => ({ reward: Math.round(amount * 0.028), unit: '點', note: '無玉山自扣：以任意選 2.8% 估算，需留意月底最終方案與認列規則', warning: null })
                 },
                 secondary: [{ label: '提醒', text: '請與中華電信 799 元繳費分開記帳。' }],
                 tip: 'Uber 限國內搭乘且交易幣別為新臺幣。'
